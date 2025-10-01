@@ -1,4 +1,28 @@
-.idea/*
+# IntelliJ IDEA
+/.idea/
+/*.iml
+
+# Build directories
+/out/
+/target/
+/downloadFiles/target/classes/
+/mobileTesting/test-output/
+
+# Java class files
+*.class
+
+# Log files
+*.log
+/test-output/*
+
+# OS files
+.DS_Store
+
+# APK / IPA files
+*.apk
+*.ipa
+SI.apk
+SI.ipa.idea/*
 test-output/*
 target/*
 .DS_Store
