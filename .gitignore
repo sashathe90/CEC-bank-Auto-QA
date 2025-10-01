@@ -1,0 +1,8 @@
+.idea/*
+test-output/*
+target/*
+.DS_Store
+SI.apk
+SI.ipa
+downloadFiles/target/classes/
+/mobileTesting/test-output/
