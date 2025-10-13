@@ -30,3 +30,19 @@ SI.apk
 SI.ipa
 downloadFiles/target/classes/
 /mobileTesting/test-output/
+
+# Build and IDE
+target/
+.idea/
+*.iml
+.DS_Store
+
+# Appium logs
+*.log
+
+# APKs
+*.apk
+
+# Reports
+test-output/
+reports/

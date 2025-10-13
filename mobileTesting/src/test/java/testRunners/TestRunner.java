@@ -41,37 +41,42 @@ import static testSetup.Base.service;
 @Test
 public class TestRunner extends AbstractTestNGCucumberTests {
 
+//    @BeforeTest
+//    public AppiumDriverLocalService startServer() throws IOException {
+//        boolean flag = checkIfServerIsRunning(4723);
+//
+//        String propertiesDir = System.getProperty("user.dir").replace("mobileTesting","");
+//        Properties config = new Properties();
+//        String configData = propertiesDir + "config.properties";
+//        config.load(new FileInputStream(configData));
+//
+//        if (!flag) {
+//            String platform = config.getProperty("platform");
+//
+//            if ("iOS".equalsIgnoreCase(platform)) {
+//                service = new AppiumServiceBuilder()
+//                        .withIPAddress("127.0.0.1")
+//                        .usingPort(4723)
+//                        .withArgument(GeneralServerFlag.SESSION_OVERRIDE)
+//                        .withArgument(GeneralServerFlag.LOG_LEVEL, "warn")
+//                        .build();
+//            } else { // Android или другие
+//                service = new AppiumServiceBuilder()
+//                        .usingPort(4723)
+//                        .withArgument(GeneralServerFlag.LOG_LEVEL, "warn")
+//                        //.withArgument(GeneralServerFlag.BASEPATH, "/wd/hub/")
+//                        .build();
+//            }
+//
+//            service.start();
+//        }
+//
+//        return service;
+//    }
+
     @BeforeTest
-    public AppiumDriverLocalService startServer() throws IOException {
-        boolean flag = checkIfServerIsRunning(4723);
-
-        String propertiesDir = System.getProperty("user.dir").replace("mobileTesting","");
-        Properties config = new Properties();
-        String configData = propertiesDir + "config.properties";
-        config.load(new FileInputStream(configData));
-
-        if (!flag) {
-            String platform = config.getProperty("platform");
-
-            if ("iOS".equalsIgnoreCase(platform)) {
-                service = new AppiumServiceBuilder()
-                        .withIPAddress("127.0.0.1")
-                        .usingPort(4723)
-                        .withArgument(GeneralServerFlag.SESSION_OVERRIDE)
-                        .withArgument(GeneralServerFlag.LOG_LEVEL, "warn")
-                        .build();
-            } else { // Android или другие
-                service = new AppiumServiceBuilder()
-                        .usingPort(4723)
-                        .withArgument(GeneralServerFlag.LOG_LEVEL, "warn")
-                        //.withArgument(GeneralServerFlag.BASEPATH, "/wd/hub/")
-                        .build();
-            }
-
-            service.start();
-        }
-
-        return service;
+    public void connectToRunningServer() {
+        System.out.println("✅ Connecting to existing Appium server at http://127.0.0.1:4723");
     }
 
     //public AppiumDriverLocalService startServer() throws IOException, ClassNotFoundException {
@@ -106,7 +111,11 @@ public class TestRunner extends AbstractTestNGCucumberTests {
 
     @AfterTest
     public void stopServer() {
-        service = AppiumDriverLocalService.buildDefaultService();
+//        service = AppiumDriverLocalService.buildDefaultService();
+        if (service != null) {
+            service.stop();
+            System.out.println("🛑 Appium Server stopped.");
+        }
         service.stop();
     }
 
