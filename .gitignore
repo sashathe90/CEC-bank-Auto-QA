@@ -46,3 +46,12 @@ target/
 # Reports
 test-output/
 reports/
+
+*.apk
+*.log
+*.tmp
+*.iml
+.idea/
+.DS_Store
+target/
+test-output/
